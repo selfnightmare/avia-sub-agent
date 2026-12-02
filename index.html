@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f4ef">
-    <meta name="description" content="Соберите параметры поездки и подготовьте запрос для Copilot-агента Airfare Finder.">
-    <title>Airfare Finder — спланируйте перелёт</title>
+    <meta name="theme-color" content="#f5f8fa">
+    <meta name="description" content="Подберите авиабилеты по маршруту, датам и предпочтениям — результаты поиска появятся прямо в приложении.">
+    <title>Airfare Finder — поиск авиабилетов</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -23,23 +23,23 @@
         </span>
         <span>airfare<span class="brand-light">finder</span></span>
       </a>
-      <div class="topbar-note"><span class="status-dot"></span> ваш помощник по перелётам</div>
+      <div class="topbar-note"><span class="status-dot" id="service-status-dot"></span><span id="service-status">Проверяем подключение к поиску…</span></div>
     </header>
 
     <main>
       <section class="intro" aria-labelledby="page-title">
         <div class="intro-copy">
           <p class="eyebrow"><span class="eyebrow-line"></span> ПУТЕШЕСТВИЕ НАЧИНАЕТСЯ ЗДЕСЬ</p>
-          <h1 id="page-title">Куда отправимся<br>на этот раз<span class="title-period">?</span></h1>
-          <p class="intro-text">Задайте параметры поездки — мы подготовим точный запрос для Airfare Finder в Copilot.</p>
+          <h1 id="page-title">Ваш следующий<br>рейс начинается здесь<span class="title-period">.</span></h1>
+          <p class="intro-text">Укажите маршрут и предпочтения — подходящие авиабилеты появятся прямо в приложении.</p>
           <div class="trust-note">
             <span class="sparkle" aria-hidden="true">✳</span>
-            <span>Без лишних вопросов. Только то, что важно именно вам.</span>
+            <span>Сравнивайте цену, расписание, пересадки и условия багажа.</span>
           </div>
         </div>
         <aside class="route-card" aria-label="Информация о работе интерфейса">
           <div class="route-card-top">
-            <span class="route-chip"><span class="route-chip-dot"></span> ПЛАНИРУЕМ ВМЕСТЕ</span>
+            <span class="route-chip"><span class="route-chip-dot"></span> ПОИСК ПРЯМО В ПРИЛОЖЕНИИ</span>
             <svg class="route-plane" viewBox="0 0 48 48" fill="none" aria-hidden="true">
               <path d="m7 25 33-14-12 30-6-12-15-4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
               <path d="m22 29 9-9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -49,9 +49,9 @@
             <span></span><i></i><i></i><i></i><i></i><span></span>
           </div>
           <div class="route-cities"><span>ВАШ ГОРОД</span><span>НОВЫЕ ВПЕЧАТЛЕНИЯ</span></div>
-          <p>Вы задаёте маршрут.<br><strong>Copilot ищет варианты.</strong></p>
+          <p>Вы задаёте маршрут.<br><strong>Мы покажем найденные рейсы.</strong></p>
           <div class="route-card-footer">
-            <span>Подготовка запроса</span>
+            <span>Поиск и сравнение билетов</span>
             <span class="footer-arrow" aria-hidden="true">↗</span>
           </div>
         </aside>
@@ -61,7 +61,7 @@
         <div class="planner-heading">
           <div>
             <p class="section-kicker">ВАШ МАРШРУТ</p>
-            <h2 id="form-title">Расскажите о поездке</h2>
+            <h2 id="form-title">Параметры поездки</h2>
           </div>
           <span class="optional-note"><span>*</span> обязательные поля</span>
         </div>
@@ -163,10 +163,10 @@
               <div class="input-wrap select-wrap">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="17" r="2.2" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="7" r="2.2" stroke="currentColor" stroke-width="1.7"/><path d="M8.2 17h3.1a3 3 0 0 0 3-3V10a3 3 0 0 1 3-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
                 <select id="stops" name="stops">
-                  <option value="любое количество">Не важно</option>
-                  <option value="только прямые рейсы">Только прямые</option>
-                  <option value="не более одной пересадки">Максимум 1 пересадка</option>
-                  <option value="не более двух пересадок">Максимум 2 пересадки</option>
+                  <option value="any">Не важно</option>
+                  <option value="0">Только прямые</option>
+                  <option value="1">Максимум 1 пересадка</option>
+                  <option value="2">Максимум 2 пересадки</option>
                 </select>
               </div>
             </div>
@@ -243,44 +243,30 @@
           <div class="form-actions">
             <p class="privacy-note">
               <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5 3.5 5v4.7c0 4 2.8 6.7 6.5 7.8 3.7-1.1 6.5-3.8 6.5-7.8V5L10 2.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="m7.5 10 1.7 1.7 3.5-3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Данные формы не сохраняются
+              Параметры идут через сервер к API поиска и не сохраняются
             </p>
-            <button class="primary-button" type="submit">
-              <span>Составить запрос</span>
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <button class="primary-button" id="search-button" type="submit">
+              <span>Найти билеты</span>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
             </button>
           </div>
         </form>
 
-        <section class="result" id="result" aria-labelledby="result-title" hidden>
+        <section class="result" id="result" aria-labelledby="result-title" aria-live="polite" aria-busy="false" hidden>
           <div class="result-heading">
             <div>
-              <p class="section-kicker">ГОТОВО К ПУТЕШЕСТВИЮ</p>
-              <h2 id="result-title">Ваш запрос собран</h2>
+              <p class="section-kicker">ПОДХОДЯЩИЕ ВАРИАНТЫ</p>
+              <h2 id="result-title">Результаты поиска</h2>
             </div>
-            <span class="result-badge"><span></span> Можно копировать</span>
+            <span class="result-badge" id="result-count" hidden></span>
           </div>
-          <label class="sr-only" for="generated-prompt">Сформированный запрос для Copilot</label>
-          <textarea id="generated-prompt" rows="5" readonly></textarea>
-          <div class="result-actions">
-            <p id="copy-status" class="copy-status" role="status" aria-live="polite">Скопируйте запрос и отправьте его агенту Airfare Finder в Copilot Chat.</p>
-            <button class="copy-button" id="copy-prompt" type="button">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-              Скопировать запрос
-            </button>
-          </div>
-          <div class="next-steps">
-            <span class="step-number">01</span><span>Скопируйте текст</span>
-            <span class="step-arrow" aria-hidden="true">→</span>
-            <span class="step-number">02</span><span>Откройте Copilot Chat</span>
-            <span class="step-arrow" aria-hidden="true">→</span>
-            <span class="step-number">03</span><span>Выберите Airfare Finder</span>
-          </div>
+          <p class="search-status" id="search-status" role="status"></p>
+          <div class="flight-results" id="flight-results"></div>
         </section>
       </section>
 
       <p class="disclaimer">
-        Этот интерфейс только готовит запрос. Актуальные цены ищет агент Airfare Finder в Copilot; он не бронирует и не оплачивает билеты.
+        Цены и наличие мест могут меняться. Проверяйте условия и итоговую стоимость на сайте продавца; приложение не бронирует и не оплачивает билеты.
       </p>
     </main>
 
