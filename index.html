@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <meta name="description" content="Соберите параметры поездки и подготовьте запрос для Copilot-агента Airfare Finder.">
+    <title>Airfare Finder — спланируйте перелёт</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Airfare Finder — главная">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M6 20.5 26 8l-7.5 18-3.1-7.1L6 20.5Z" fill="currentColor"/>
+            <path d="m15.4 18.9 5.2-5.3" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>airfare<span class="brand-light">finder</span></span>
+      </a>
+      <div class="topbar-note"><span class="status-dot"></span> ваш помощник по перелётам</div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> ПУТЕШЕСТВИЕ НАЧИНАЕТСЯ ЗДЕСЬ</p>
+          <h1 id="page-title">Куда отправимся<br>на этот раз<span class="title-period">?</span></h1>
+          <p class="intro-text">Задайте параметры поездки — мы подготовим точный запрос для Airfare Finder в Copilot.</p>
+          <div class="trust-note">
+            <span class="sparkle" aria-hidden="true">✳</span>
+            <span>Без лишних вопросов. Только то, что важно именно вам.</span>
+          </div>
+        </div>
+        <aside class="route-card" aria-label="Информация о работе интерфейса">
+          <div class="route-card-top">
+            <span class="route-chip"><span class="route-chip-dot"></span> ПЛАНИРУЕМ ВМЕСТЕ</span>
+            <svg class="route-plane" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="m7 25 33-14-12 30-6-12-15-4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="m22 29 9-9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="route-dots" aria-hidden="true">
+            <span></span><i></i><i></i><i></i><i></i><span></span>
+          </div>
+          <div class="route-cities"><span>ВАШ ГОРОД</span><span>НОВЫЕ ВПЕЧАТЛЕНИЯ</span></div>
+          <p>Вы задаёте маршрут.<br><strong>Copilot ищет варианты.</strong></p>
+          <div class="route-card-footer">
+            <span>Подготовка запроса</span>
+            <span class="footer-arrow" aria-hidden="true">↗</span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="planner" aria-labelledby="form-title">
+        <div class="planner-heading">
+          <div>
+            <p class="section-kicker">ВАШ МАРШРУТ</p>
+            <h2 id="form-title">Расскажите о поездке</h2>
+          </div>
+          <span class="optional-note"><span>*</span> обязательные поля</span>
+        </div>
+
+        <form id="trip-form">
+          <div class="trip-switch-wrap">
+            <div class="trip-switch" role="group" aria-label="Тип поездки">
+              <button class="trip-option is-active" type="button" data-trip="one-way" aria-pressed="true">В одну сторону</button>
+              <button class="trip-option" type="button" data-trip="round-trip" aria-pressed="false">Туда и обратно</button>
+            </div>
+            <input id="trip-type" name="tripType" type="hidden" value="one-way">
+          </div>
+
+          <div class="route-fields">
+            <div class="field">
+              <label for="origin">Откуда <span>*</span></label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9" r="2.3" stroke="currentColor" stroke-width="1.7"/></svg>
+                <input id="origin" name="origin" type="text" placeholder="Город или аэропорт" autocomplete="off" required>
+              </div>
+            </div>
+            <button class="swap-button" id="swap-route" type="button" aria-label="Поменять города местами" title="Поменять города местами">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 7h11l-3-3m3 3-3 3M17 17H6l3 3m-3-3 3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="field">
+              <label for="destination">Куда <span>*</span></label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9" r="2.3" stroke="currentColor" stroke-width="1.7"/></svg>
+                <input id="destination" name="destination" type="text" placeholder="Город или аэропорт" autocomplete="off" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="date-fields">
+            <div class="field">
+              <label for="departure">Дата вылета <span>*</span></label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <input id="departure" name="departure" type="date" required>
+              </div>
+            </div>
+            <div class="field return-field" id="return-field" hidden>
+              <label for="return">Дата возвращения <span>*</span></label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <input id="return" name="return" type="date" disabled>
+              </div>
+            </div>
+            <div class="flexible-control">
+              <label class="check-row" for="flexible-dates">
+                <input id="flexible-dates" type="checkbox">
+                <span class="custom-check" aria-hidden="true"></span>
+                <span>Даты гибкие</span>
+              </label>
+              <label class="sr-only" for="flexible-days">Гибкость дат</label>
+              <select id="flexible-days" name="flexibleDays" disabled>
+                <option value="1">± 1 день</option>
+                <option value="2">± 2 дня</option>
+                <option value="3">± 3 дня</option>
+                <option value="7">± 7 дней</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="details-grid">
+            <div class="field">
+              <label for="passengers">Пассажиры</label>
+              <div class="input-wrap select-wrap">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 20v-1.6a5.5 5.5 0 0 1 11 0V20M16 5.2a3.2 3.2 0 0 1 0 6.1m1.3 2.2a5.2 5.2 0 0 1 3.2 4.8V20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <select id="passengers" name="passengers">
+                  <option value="1">1 взрослый</option>
+                  <option value="2">2 взрослых</option>
+                  <option value="3">3 взрослых</option>
+                  <option value="4">4 взрослых</option>
+                  <option value="5">5 взрослых</option>
+                  <option value="6">6 взрослых</option>
+                  <option value="7">7 взрослых</option>
+                  <option value="8">8 взрослых</option>
+                  <option value="9">9 взрослых</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="cabin">Класс</label>
+              <div class="input-wrap select-wrap">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19h16M6 16l2-8h8l2 8M9 8V5h6v3M9 12h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <select id="cabin" name="cabin">
+                  <option value="эконом">Эконом</option>
+                  <option value="премиум-эконом">Премиум-эконом</option>
+                  <option value="бизнес">Бизнес</option>
+                  <option value="первый">Первый класс</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="stops">Пересадки</label>
+              <div class="input-wrap select-wrap">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="17" r="2.2" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="7" r="2.2" stroke="currentColor" stroke-width="1.7"/><path d="M8.2 17h3.1a3 3 0 0 0 3-3V10a3 3 0 0 1 3-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <select id="stops" name="stops">
+                  <option value="любое количество">Не важно</option>
+                  <option value="только прямые рейсы">Только прямые</option>
+                  <option value="не более одной пересадки">Максимум 1 пересадка</option>
+                  <option value="не более двух пересадок">Максимум 2 пересадки</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="preferences">
+            <div class="preferences-heading">
+              <div>
+                <p class="section-kicker">ВАШИ ПРЕДПОЧТЕНИЯ</p>
+                <h3>Что важно в поездке?</h3>
+              </div>
+              <span class="optional-note">необязательно</span>
+            </div>
+            <div class="preferences-grid">
+              <label class="check-card" for="baggage">
+                <input id="baggage" type="checkbox">
+                <span class="custom-check" aria-hidden="true"></span>
+                <span class="check-card-copy"><strong>Нужен багаж</strong><small>Регистрируемый</small></span>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8ZM9 8V6a3 3 0 0 1 6 0v2M9 12v4m6-4v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </label>
+              <label class="check-card" for="priority-price">
+                <input id="priority-price" type="checkbox">
+                <span class="custom-check" aria-hidden="true"></span>
+                <span class="check-card-copy"><strong>Цена важнее</strong><small>Найти выгоднее</small></span>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18m4-13a3 3 0 0 0-3-2h-2a3 3 0 0 0 0 6h2a3 3 0 0 1 0 6h-2a3 3 0 0 1-3-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </label>
+              <label class="check-card" for="priority-speed">
+                <input id="priority-speed" type="checkbox">
+                <span class="custom-check" aria-hidden="true"></span>
+                <span class="check-card-copy"><strong>Быстрее — лучше</strong><small>Меньше времени в пути</small></span>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="1.7"/><path d="M12 9v4l2.5 1.5M9 2h6m-3 0v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </label>
+              <label class="check-card" for="priority-direct">
+                <input id="priority-direct" type="checkbox">
+                <span class="custom-check" aria-hidden="true"></span>
+                <span class="check-card-copy"><strong>Без пересадок</strong><small>Прямой маршрут</small></span>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 16.5 21 7l-6.5 14-2.8-5.8L3 16.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              </label>
+            </div>
+
+            <div class="extra-fields">
+              <div class="field baggage-weight" id="baggage-weight" hidden>
+                <label for="bag-weight">Вес багажа</label>
+                <div class="input-wrap select-wrap">
+                  <select id="bag-weight" name="bagWeight">
+                    <option value="15 кг">до 15 кг</option>
+                    <option value="20 кг" selected>до 20 кг</option>
+                    <option value="23 кг">до 23 кг</option>
+                    <option value="32 кг">до 32 кг</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field budget-field">
+                <label for="budget">Бюджет на билет</label>
+                <div class="budget-input">
+                  <input id="budget" name="budget" type="number" min="1" step="1" placeholder="Например, 300">
+                  <label class="sr-only" for="currency">Валюта бюджета</label>
+                  <select id="currency" name="currency">
+                    <option value="EUR">EUR €</option>
+                    <option value="USD">USD $</option>
+                    <option value="RUB">RUB ₽</option>
+                    <option value="GBP">GBP £</option>
+                    <option value="KZT">KZT ₸</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field airline-field">
+                <label for="airline">Любимая авиакомпания</label>
+                <input id="airline" name="airline" type="text" placeholder="Необязательно">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <p class="privacy-note">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5 3.5 5v4.7c0 4 2.8 6.7 6.5 7.8 3.7-1.1 6.5-3.8 6.5-7.8V5L10 2.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="m7.5 10 1.7 1.7 3.5-3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Данные формы не сохраняются
+            </p>
+            <button class="primary-button" type="submit">
+              <span>Составить запрос</span>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </form>
+
+        <section class="result" id="result" aria-labelledby="result-title" hidden>
+          <div class="result-heading">
+            <div>
+              <p class="section-kicker">ГОТОВО К ПУТЕШЕСТВИЮ</p>
+              <h2 id="result-title">Ваш запрос собран</h2>
+            </div>
+            <span class="result-badge"><span></span> Можно копировать</span>
+          </div>
+          <label class="sr-only" for="generated-prompt">Сформированный запрос для Copilot</label>
+          <textarea id="generated-prompt" rows="5" readonly></textarea>
+          <div class="result-actions">
+            <p id="copy-status" class="copy-status" role="status" aria-live="polite">Скопируйте запрос и отправьте его агенту Airfare Finder в Copilot Chat.</p>
+            <button class="copy-button" id="copy-prompt" type="button">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              Скопировать запрос
+            </button>
+          </div>
+          <div class="next-steps">
+            <span class="step-number">01</span><span>Скопируйте текст</span>
+            <span class="step-arrow" aria-hidden="true">→</span>
+            <span class="step-number">02</span><span>Откройте Copilot Chat</span>
+            <span class="step-arrow" aria-hidden="true">→</span>
+            <span class="step-number">03</span><span>Выберите Airfare Finder</span>
+          </div>
+        </section>
+      </section>
+
+      <p class="disclaimer">
+        Этот интерфейс только готовит запрос. Актуальные цены ищет агент Airfare Finder в Copilot; он не бронирует и не оплачивает билеты.
+      </p>
+    </main>
+
+    <footer class="footer">
+      <a class="brand footer-brand" href="#" aria-label="Airfare Finder — главная">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M6 20.5 26 8l-7.5 18-3.1-7.1L6 20.5Z" fill="currentColor"/><path d="m15.4 18.9 5.2-5.3" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </span>
+        <span>airfare<span class="brand-light">finder</span></span>
+      </a>
+      <span>Сделано для любопытных к миру <span class="footer-star">✳</span></span>
+      <span class="footer-year">© Airfare Finder</span>
+    </footer>
+  </body>
+</html>
